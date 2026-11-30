@@ -1,0 +1,25 @@
+{% extends "placements/base.html" %}
+{% block title %}Log in | Student Placements{% endblock %}
+{% block content %}
+<section class="auth-layout">
+    <div class="auth-story">
+        <span class="eyebrow">YOUR NEXT CHAPTER</span>
+        <h1>A little experience.<br>A world of possibility.</h1>
+        <p>Find a host organization, apply for your attachment, and take your first step into the working world.</p>
+        <div class="journey" aria-hidden="true"><span>01 <b>Discover</b></span><i></i><span>02 <b>Apply</b></span><i></i><span>03 <b>Grow</b></span></div>
+        <div class="story-note"><span class="spark" aria-hidden="true">✳</span><p>Big ambitions start<br>with small steps.</p></div>
+    </div>
+    <div class="auth-panel">
+        <span class="eyebrow">WELCOME BACK</span>
+        <h2>Log in to your account</h2>
+        <p class="muted">Your next opportunity is waiting.</p>
+        <form method="post" class="stacked-form">
+            {% csrf_token %}
+            {% include "placements/form_fields.html" %}
+            <input type="hidden" name="next" value="{{ next }}">
+            <button class="button button-full" type="submit">Log in <span aria-hidden="true">→</span></button>
+        </form>
+        <p class="auth-switch">New here? <a href="{% url 'register' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Create an account</a></p>
+    </div>
+</section>
+{% endblock %}

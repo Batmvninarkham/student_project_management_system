@@ -1,0 +1,24 @@
+{% extends "placements/base.html" %}
+{% block title %}Create account | Student Placements{% endblock %}
+{% block content %}
+<section class="auth-layout">
+    <div class="auth-story">
+        <span class="eyebrow">MAKE YOUR FIRST MOVE</span>
+        <h1>Your future<br>starts with you.</h1>
+        <p>Create your student account and turn what you’ve learned into experience that matters.</p>
+        <ol class="benefits"><li><span>01</span><div><h3>Find your fit</h3><p>Explore host organizations across industries.</p></div></li><li><span>02</span><div><h3>Apply with confidence</h3><p>Submit your attachment details in one place.</p></div></li><li><span>03</span><div><h3>Stay in the loop</h3><p>Follow the status of your applications.</p></div></li></ol>
+    </div>
+    <div class="auth-panel">
+        <span class="eyebrow">LET’S GET STARTED</span>
+        <h2>Create your account</h2>
+        <p class="muted">A few details. A new beginning.</p>
+        <form method="post" class="stacked-form">
+            {% csrf_token %}
+            {% include "placements/form_fields.html" %}
+            <input type="hidden" name="next" value="{{ next }}">
+            <button class="button button-full" type="submit">Create account <span aria-hidden="true">→</span></button>
+        </form>
+        <p class="auth-switch">Already have an account? <a href="{% url 'login' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Log in</a></p>
+    </div>
+</section>
+{% endblock %}

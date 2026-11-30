@@ -27,6 +27,9 @@ DEBUG = True
 
 ALLOWED_HOSTS = []
 
+LOGIN_REDIRECT_URL = 'placements:organization_list'
+LOGOUT_REDIRECT_URL = 'placements:organization_list'
+
 
 # Application definition
 

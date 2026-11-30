@@ -1,0 +1,10 @@
+{% extends "placements/base.html" %}
+{% block title %}Apply to {{ organization.name }} | Student Placements{% endblock %}
+{% block content %}
+<a class="back-link" href="{% url 'placements:organization_list' %}">← Back to organizations</a>
+<div class="page-heading"><span class="eyebrow">TAKE THE NEXT STEP</span><h1>Apply to {{ organization.name }}</h1><p class="muted">Tell us a little about yourself and when you’re ready to start.</p></div>
+<div class="application-layout">
+    <section class="panel"><h2>Your application</h2><form method="post" class="stacked-form">{% csrf_token %}{% include "placements/form_fields.html" %}<button class="button button-full" type="submit">Submit application <span aria-hidden="true">→</span></button></form></section>
+    <aside class="host-summary"><span class="eyebrow">YOUR HOST ORGANIZATION</span><span class="organization-avatar" aria-hidden="true">{{ organization.name|first|upper }}</span><h2>{{ organization.name }}</h2><p>{{ organization.industry }} · {{ organization.location }}</p><hr><h3>What happens next?</h3><p>Your application will be submitted for review. You can follow its progress from My applications.</p><a href="{% url 'placements:my_applications' %}">View my applications →</a></aside>
+</div>
+{% endblock %}

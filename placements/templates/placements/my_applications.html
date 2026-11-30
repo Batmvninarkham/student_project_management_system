@@ -1,0 +1,10 @@
+{% extends "placements/base.html" %}
+{% block title %}My Applications | Student Placements{% endblock %}
+{% block content %}
+<div class="page-heading heading-with-action"><div><span class="eyebrow">YOUR JOURNEY</span><h1>My Applications</h1><p class="muted">Every application is a step forward. Keep track of yours here.</p></div><a class="button" href="{% url 'placements:organization_list' %}">Explore organizations <span aria-hidden="true">↗</span></a></div>
+{% if applications %}
+<div class="table-panel"><table><thead><tr><th scope="col">Host organization</th><th scope="col">Course</th><th scope="col">Start date</th><th scope="col">Status</th></tr></thead><tbody>{% for application in applications %}<tr><td><strong>{{ application.host_organization.name }}</strong><span class="table-secondary">{{ application.host_organization.location }}</span></td><td>{{ application.course }}</td><td>{{ application.start_date|date:"M j, Y" }}</td><td><span class="badge badge-{{ application.status }}">{{ application.get_status_display }}</span></td></tr>{% endfor %}</tbody></table></div>
+{% else %}
+<div class="empty-state"><span class="empty-icon" aria-hidden="true">↗</span><h2>Your journey is just beginning.</h2><p>You have no applications yet.</p><p class="muted">Find an organization that matches your ambitions and make your first move.</p><a class="button" href="{% url 'placements:organization_list' %}">Browse host organizations <span aria-hidden="true">→</span></a></div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "placements/base.html" %}
+{% block title %}Host Organizations | Student Placements{% endblock %}
+{% block content %}
+<section class="hero">
+    <div><span class="eyebrow">LEARN. CONNECT. GROW.</span><h1>Find where<br>you belong.</h1><p>Explore host organizations and find the right place<br class="desktop-break"> to put your knowledge into practice.</p></div>
+    <div class="hero-art" aria-hidden="true"><span class="art-circle"></span><span class="art-arrow">↗</span><span class="art-caption">THE NEXT STEP<br>IS YOURS.</span></div>
+</section>
+<section aria-labelledby="organizations-heading">
+    <div class="section-heading"><div><span class="eyebrow">EXPLORE OPPORTUNITIES</span><h2 id="organizations-heading">Host Organizations</h2></div><span class="count">{{ organizations|length }} organization{{ organizations|length|pluralize }}</span></div>
+    <div class="organization-grid">
+    {% for organization in organizations %}
+        <article class="organization-card">
+            <div class="card-top"><span class="organization-avatar" aria-hidden="true">{{ organization.name|first|upper }}</span><span class="industry">{{ organization.industry }}</span></div>
+            <h3>{{ organization.name }}</h3><p class="location">{{ organization.location }}</p>
+            <dl class="contact-details"><div><dt>Contact</dt><dd>{{ organization.contact }}</dd></div><div><dt>Email</dt><dd><a href="mailto:{{ organization.email }}">{{ organization.email }}</a></dd></div></dl>
+            <a class="button button-outline button-full" href="{% url 'placements:apply' organization.id %}">Apply for attachment <span aria-hidden="true">↗</span></a>
+        </article>
+    {% empty %}
+        <div class="empty-state"><span class="empty-icon" aria-hidden="true">↗</span><h3>Good things are on the way.</h3><p>No host organizations are available.</p><p class="muted">Check back soon for new attachment opportunities.</p></div>
+    {% endfor %}
+    </div>
+</section>
+{% endblock %}

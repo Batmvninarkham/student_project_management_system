@@ -1,0 +1,35 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#123c3a">
+    <title>{% block title %}Student Placements{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'placements/styles.css' %}">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+    <nav class="navigation container" aria-label="Main navigation">
+        <a class="brand" href="{% url 'placements:organization_list' %}"><span class="brand-mark" aria-hidden="true">S<span>↗</span></span><span>Student<span class="brand-subtitle">PLACEMENTS</span></span></a>
+        <div class="nav-links">
+            <a {% if request.resolver_match.url_name == 'organization_list' %}aria-current="page"{% endif %} href="{% url 'placements:organization_list' %}">Organizations</a>
+            {% if user.is_authenticated %}
+                <a {% if request.resolver_match.url_name == 'my_applications' %}aria-current="page"{% endif %} href="{% url 'placements:my_applications' %}">My applications</a>
+                <span class="user-name">{{ user.first_name|default:user.username }}</span>
+                <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="button button-small button-outline" type="submit">Log out</button></form>
+            {% else %}
+                <a {% if request.resolver_match.url_name == 'login' %}aria-current="page"{% endif %} href="{% url 'login' %}">Log in</a>
+                <a class="button button-small" href="{% url 'register' %}">Create account <span aria-hidden="true">↗</span></a>
+            {% endif %}
+        </div>
+    </nav>
+</header>
+<main id="main" class="container main-content">
+    {% for message in messages %}<div class="notice" role="status">{{ message }}</div>{% endfor %}
+    {% block content %}{% endblock %}
+</main>
+<footer class="site-footer container"><span>Student Placements</span><span>Your next chapter starts here.</span></footer>
+</body>
+</html>
